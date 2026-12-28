@@ -1,11 +1,15 @@
+
 package com.deadzone.survival;
 
 import android.app.Activity;
 import android.os.Bundle;
-import android.webkit.WebChromeClient;
-import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
+import android.webkit.WebChromeClient;
+import android.webkit.WebSettings;
+import android.webkit.ConsoleMessage;
+import android.util.Log;
+import android.graphics.Color;
 import android.view.View;
 
 public class MainActivity extends Activity {
@@ -23,15 +27,29 @@ public class MainActivity extends Activity {
         );
 
         gameView = new WebView(this);
+        gameView.setBackgroundColor(Color.BLACK);
 
         WebSettings settings = gameView.getSettings();
         settings.setJavaScriptEnabled(true);
         settings.setDomStorageEnabled(true);
-        settings.setMediaPlaybackRequiresUserGesture(false);
         settings.setAllowFileAccess(true);
+        settings.setAllowContentAccess(true);
+        settings.setJavaScriptCanOpenWindowsAutomatically(true);
+        settings.setMediaPlaybackRequiresUserGesture(false);
+        settings.setMixedContentMode(
+            WebSettings.MIXED_CONTENT_ALWAYS_ALLOW
+        );
 
         gameView.setWebViewClient(new WebViewClient());
-        gameView.setWebChromeClient(new WebChromeClient());
+
+        gameView.setWebChromeClient(new WebChromeClient() {
+            @Override
+            public boolean onConsoleMessage(ConsoleMessage message) {
+                Log.e("DEADZONE_WEB",
+                    message.message() + " Line: " + message.lineNumber());
+                return true;
+            }
+        });
 
         setContentView(gameView);
 
