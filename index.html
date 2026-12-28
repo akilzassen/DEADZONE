@@ -12,40 +12,43 @@ html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#090d0b;col
 #game{position:absolute;inset:0}
 canvas{display:block}
 #hud{position:absolute;inset:0;pointer-events:none}
-.top{position:absolute;top:12px;left:12px;right:12px;display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
-.brand{font-weight:900;letter-spacing:2px;font-size:14px;text-shadow:0 2px 8px #000}
+.top{position:absolute;top:12px;left:12px;right:12px;display:flex;justify-content:space-between;gap:8px}
+.brand{font-weight:900;letter-spacing:2px;font-size:14px}
 .sub{font-size:9px;letter-spacing:2px;color:#b6e35a}
-.stats{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
-.stat{background:#101914d9;border:1px solid #53614b;border-radius:8px;padding:6px 9px;min-width:70px}
-.stat small{display:block;color:#aab5a3;font-size:8px;letter-spacing:1px}
+.stats{display:flex;gap:5px;flex-wrap:wrap;justify-content:flex-end}
+.stat{background:#101914e8;border:1px solid #53614b;border-radius:8px;padding:6px 9px;min-width:58px}
+.stat small{display:block;color:#aab5a3;font-size:8px}
 .stat b{font-size:12px}
-#mission{position:absolute;top:70px;left:12px;background:#101914d9;border:1px solid #53614b;border-radius:9px;padding:9px 12px;max-width:220px;font-size:11px}
-#mission strong{color:#b6e35a;display:block;font-size:9px;letter-spacing:1.5px;margin-bottom:3px}
+#mission{position:absolute;top:75px;left:12px;background:#101914e8;border:1px solid #53614b;border-radius:9px;padding:9px 12px;max-width:190px;font-size:11px}
+#mission strong{color:#b6e35a;display:block;font-size:9px}
 #toast{position:absolute;top:42%;left:50%;transform:translate(-50%,-50%);background:#101914ed;border:1px solid #b6e35a;border-radius:10px;padding:10px 16px;font-size:12px;opacity:0;transition:opacity .2s;text-align:center}
 #controls{position:absolute;inset:0;pointer-events:none}
 #stick{position:absolute;left:22px;bottom:22px;width:122px;height:122px;border-radius:50%;background:#18231dbb;border:1px solid #91a17c;pointer-events:auto}
-#nub{position:absolute;width:48px;height:48px;border-radius:50%;background:#b6e35a;left:36px;top:36px;box-shadow:0 2px 12px #000}
-.actions{position:absolute;right:18px;bottom:20px;display:flex;gap:10px;align-items:flex-end;pointer-events:auto}
-.act{width:66px;height:66px;border-radius:50%;border:1px solid #a4b28f;background:#18231de8;color:white;font-weight:800;font-size:10px;box-shadow:0 4px 12px #0008}
+#nub{position:absolute;width:48px;height:48px;border-radius:50%;background:#b6e35a;left:36px;top:36px}
+.actions{position:absolute;right:18px;bottom:20px;display:flex;gap:10px;pointer-events:auto}
+.act{width:66px;height:66px;border-radius:50%;border:1px solid #a4b28f;background:#18231de8;color:white;font-weight:800;font-size:10px}
 .act.primary{background:#b6e35a;color:#142014;border:0;width:78px;height:78px}
-#menu{position:absolute;inset:0;background:linear-gradient(135deg,#07100beF,#101b15eF);display:flex;align-items:center;justify-content:center;padding:22px}
+#menu{position:absolute;inset:0;background:linear-gradient(135deg,#07100bef,#101b15ef);display:flex;align-items:center;justify-content:center;padding:22px;z-index:5}
 .panel{width:min(480px,100%);border:1px solid #52664b;background:#0c1511f2;border-radius:18px;padding:24px;box-shadow:0 20px 80px #000b}
 .logo{font-size:clamp(30px,7vw,52px);font-weight:1000;line-height:.9;letter-spacing:-2px}
 .logo span{color:#b6e35a}
 .tag{color:#9eae98;letter-spacing:3px;font-size:10px;margin:12px 0 22px}
 .desc{color:#c2cdbd;font-size:13px;line-height:1.6}
-button{cursor:pointer}
+button{cursor:pointer;touch-action:manipulation}
 .start{width:100%;padding:15px;border:0;border-radius:9px;background:#b6e35a;color:#111b10;font-weight:900;letter-spacing:1px;margin-top:16px}
+.start:active{background:#829f39;transform:scale(.98)}
 .secondary{width:100%;padding:12px;border:1px solid #53614b;border-radius:9px;background:#18231d;color:#e9f0e5;font-weight:700;margin-top:9px}
-#inventory{position:absolute;right:12px;top:105px;background:#101914ed;border:1px solid #53614b;border-radius:9px;padding:10px;font-size:10px;min-width:110px}
+#inventory{position:absolute;right:12px;top:110px;background:#101914ed;border:1px solid #53614b;border-radius:9px;padding:10px;font-size:10px;min-width:110px}
 #inventory b{color:#b6e35a}
-#hint{position:absolute;bottom:10px;left:50%;transform:translateX(-50%);font-size:9px;color:#e2e8dc;text-shadow:0 2px 5px #000;white-space:nowrap}
+#hint{position:absolute;bottom:10px;left:50%;transform:translateX(-50%);font-size:9px;white-space:nowrap}
+#loading{display:none;position:absolute;inset:0;z-index:10;background:#090d0b;color:#b6e35a;align-items:center;justify-content:center;text-align:center;padding:25px;font-weight:800}
+#loading small{display:block;color:#ddd;font-weight:400;margin-top:12px}
 @media(max-width:600px){
-#mission{top:82px;max-width:170px}
-.stat{min-width:58px;padding:5px 6px}
+#mission{top:82px;max-width:160px}
+.stat{min-width:48px;padding:5px}
 .stat b{font-size:10px}
 .stat small{font-size:7px}
-#inventory{top:135px;right:8px}
+#inventory{top:145px;right:8px}
 .brand{font-size:11px}
 }
 </style>
@@ -74,184 +77,52 @@ button{cursor:pointer}
   <div id="hint">MOVE: LEFT JOYSTICK · ATTACK: RIGHT BUTTON · LOOT: NEAR SUPPLIES</div>
  </div>
 </div>
+
 <div id="menu">
  <div class="panel">
   <div class="logo">DEAD<span>ZONE</span><br>SURVIVAL</div>
   <div class="tag">THE WORLD ENDED. YOU DIDN'T.</div>
-  <p class="desc">Day 01. The evacuation failed. The infected roam the streets and supplies are running out. Search the abandoned outpost, collect resources and survive the night.</p>
-  <p class="desc"><b>FIELD STATUS:</b> Solo campaign prototype · 3D exploration · zombie AI · survival systems</p>
+  <p class="desc" id="description">Day 01. The evacuation failed. The infected roam the streets and supplies are running out. Search the abandoned outpost, collect resources and survive the night.</p>
+  <p class="desc"><b>FIELD STATUS:</b> 3D exploration · Zombie AI · Survival systems</p>
   <button class="start" id="start">ENTER THE DEADZONE</button>
-  <button class="secondary" id="multi">MULTIPLAYER — COMING IN ONLINE BUILD</button>
-  <p style="font-size:9px;color:#82917d;text-align:center;margin:14px 0 0">PROTOTYPE BUILD 0.1.0 · SAVE DATA STORED ON DEVICE</p>
+  <button class="secondary" id="multi">MULTIPLAYER — COMING SOON</button>
+  <p style="font-size:9px;color:#82917d;text-align:center">BUILD 0.2.0</p>
  </div>
 </div>
+
+<div id="loading">ENTERING THE DEADZONE...<small id="loadingText">Preparing the world</small></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/0.142.0/three.min.js"></script>
 <script>
 (()=>{
+'use strict';
 const $=id=>document.getElementById(id);
-let scene,camera,renderer,player,clock,started=false,paused=false;
+let scene,camera,renderer,player,clock;
+let started=false,paused=false,initialised=false,gameOver=false;
 let health=100,hunger=100,thirst=100,scrap=0,food=0,water=0,kills=0,day=1;
-let zombies=[],loot=[],trees=[],keys={},move={x:0,y:0},lastAttack=0,lastTick=0;
+let zombies=[],loot=[],keys={},move={x:0,y:0};
+let lastAttack=0,lastTick=0,animationFrame=0;
+let joystickPointer=null;
 const WORLD=90;
 
-function mat(color,rough=.9){return new THREE.MeshStandardMaterial({color,roughness:rough})}
+function mat(color,rough=.9){
+ return new THREE.MeshStandardMaterial({color,roughness:rough});
+}
 
 function box(w,h,d,m,x,y,z){
- let o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);
+ const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);
  o.position.set(x,y,z);
+ o.castShadow=true;
+ o.receiveShadow=true;
  scene.add(o);
  return o;
-}
-
-function init(){
- scene=new THREE.Scene();
- scene.background=new THREE.Color(0x82918a);
- scene.fog=new THREE.Fog(0x82918a,25,88);
-
- camera=new THREE.PerspectiveCamera(62,innerWidth/innerHeight,.1,180);
-
- renderer=new THREE.WebGLRenderer({antialias:true,alpha:false});
- renderer.setPixelRatio(Math.min(devicePixelRatio,1.7));
- renderer.setSize(innerWidth,innerHeight);
- renderer.shadowMap.enabled=true;
- renderer.shadowMap.type=THREE.PCFSoftShadowMap;
- $('game').appendChild(renderer.domElement);
-
- scene.add(new THREE.HemisphereLight(0xc5d8d0,0x293326,1.35));
-
- let sun=new THREE.DirectionalLight(0xffe2b0,1.35);
- sun.position.set(-25,40,18);
- sun.castShadow=true;
- sun.shadow.mapSize.set(1024,1024);
- scene.add(sun);
-
- let ground=box(WORLD,.5,WORLD,mat(0x45563d),0,-.3,0);
- ground.receiveShadow=true;
-
- // Road and ruined settlement
- box(13,.06,WORLD,mat(0x343a35),-8,-.01,0);
-
- for(let i=0;i<12;i++){
-  let x=(i%4)*18-30,z=Math.floor(i/4)*23-24;
-  if(Math.abs(x+8)<10)x+=19;
-  let w=7+Math.random()*5,h=3+Math.random()*5,d=6+Math.random()*5;
-  let b=box(w,h,d,mat([0x5b6258,0x68665b,0x454d48][i%3]),x,h/2,z);
-  b.rotation.y=(Math.random()-.5)*.15;
-
-  for(let j=0;j<Math.min(4,Math.floor(w/2));j++){
-   box(.8,1,.12,mat(0x202c2a),x-w/2+1+j*1.7,1.8,z+d/2+.07);
-  }
- }
-
- // Trees
- for(let i=0;i<100;i++){
-  let x=(Math.random()-.5)*WORLD,z=(Math.random()-.5)*WORLD;
-  if(Math.abs(x+8)<9)continue;
-  box(.45,2.5,.45,mat(0x4c3828),x,1.1,z);
-  let crown=new THREE.Mesh(new THREE.ConeGeometry(1.5,4,7),mat(0x263d2b));
-  crown.position.set(x,3.8,z);
-  scene.add(crown);
-  trees.push({x,z});
- }
-
- // Wrecked cars
- for(let i=0;i<5;i++){
-  let x=-4+(Math.random()-.5)*7,z=-25+i*12;
-  let car=box(2,1,4,mat(0x3b4642),x,.6,z);
-  car.rotation.y=(Math.random()-.5)*.4;
-  box(1.8,.6,1.7,mat(0x1d2928),x,1.25,z);
- }
-
- player=new THREE.Group();
-
- let body=new THREE.Mesh(
-  new THREE.CapsuleGeometry(.42,.8,4,8),
-  mat(0x344d3b)
- );
- body.position.y=.85;
- body.castShadow=true;
- player.add(body);
-
- let head=new THREE.Mesh(
-  new THREE.SphereGeometry(.27,12,10),
-  mat(0xb58c70)
- );
- head.position.y=1.55;
- player.add(head);
-
- let pack=new THREE.Mesh(
-  new THREE.BoxGeometry(.45,.6,.25),
-  mat(0x4a3828)
- );
- pack.position.set(0,1,-.35);
- player.add(pack);
-
- player.position.set(0,0,8);
- scene.add(player);
-
- for(let i=0;i<13;i++)spawnZombie();
- for(let i=0;i<16;i++)spawnLoot();
-
- clock=new THREE.Clock();
- window.addEventListener('resize',resize);
- animate();
-}
-
-function resize(){
- if(!camera)return;
- camera.aspect=innerWidth/innerHeight;
- camera.updateProjectionMatrix();
- renderer.setSize(innerWidth,innerHeight);
-}
-
-function spawnZombie(){
- let a=Math.random()*Math.PI*2,r=12+Math.random()*31;
- let x=player.position.x+Math.cos(a)*r;
- let z=player.position.z+Math.sin(a)*r;
-
- let g=new THREE.Group();
- let skin=mat(0x65705b),shirt=mat(0x55433d);
-
- let torso=new THREE.Mesh(new THREE.CapsuleGeometry(.4,.75,4,7),shirt);
- torso.position.y=.8;
- g.add(torso);
-
- let head=new THREE.Mesh(new THREE.SphereGeometry(.26,10,8),skin);
- head.position.y=1.45;
- g.add(head);
-
- let arm1=new THREE.Mesh(new THREE.CapsuleGeometry(.12,.55,3,6),skin);
- arm1.position.set(-.45,.85,0);
- arm1.rotation.z=-.5;
- g.add(arm1);
-
- let arm2=arm1.clone();
- arm2.position.x=.45;
- arm2.rotation.z=.5;
- g.add(arm2);
-
- g.position.set(x,0,z);
- scene.add(g);
- zombies.push({g,hp:2,speed:1.1+Math.random()*.6,hit:0});
-}
-
-function spawnLoot(){
- let a=Math.random()*Math.PI*2,r=5+Math.random()*36;
- let x=Math.cos(a)*r,z=Math.sin(a)*r;
- let type=['scrap','food','water'][Math.floor(Math.random()*3)];
- let color=type==='scrap'?0xa7aaa1:type==='food'?0xb8a45a:0x6aadd0;
- let mesh=new THREE.Mesh(new THREE.BoxGeometry(.65,.65,.65),mat(color));
- mesh.position.set(x,.45,z);
- scene.add(mesh);
- loot.push({mesh,type,x,z});
 }
 
 function toast(t){
  $('toast').textContent=t;
  $('toast').style.opacity=1;
  clearTimeout(toast.timer);
- toast.timer=setTimeout(()=>$('toast').style.opacity=0,1500);
+ toast.timer=setTimeout(()=>$('toast').style.opacity=0,1600);
 }
 
 function updateHud(){
@@ -262,48 +133,175 @@ function updateHud(){
  $('items').innerHTML=`Scrap: ${scrap}<br>Food: ${food}<br>Water: ${water}<br>Zombies: ${kills}`;
 }
 
+function init(){
+ if(initialised)return;
+ if(typeof THREE==='undefined')throw new Error('Three.js did not load. Check your internet connection and CDN access.');
+
+ const canvasTest=document.createElement('canvas');
+ const gl=canvasTest.getContext('webgl2')||canvasTest.getContext('webgl');
+ if(!gl)throw new Error('WebGL is unavailable on this device or browser.');
+
+ scene=new THREE.Scene();
+ scene.background=new THREE.Color(0x82918a);
+ scene.fog=new THREE.Fog(0x82918a,25,88);
+
+ camera=new THREE.PerspectiveCamera(62,innerWidth/innerHeight,.1,180);
+
+ renderer=new THREE.WebGLRenderer({antialias:true,alpha:false});
+ renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));
+ renderer.setSize(innerWidth,innerHeight);
+ renderer.shadowMap.enabled=true;
+ renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+ $('game').appendChild(renderer.domElement);
+
+ scene.add(new THREE.HemisphereLight(0xc5d8d0,0x293326,1.35));
+
+ const sun=new THREE.DirectionalLight(0xffe2b0,1.35);
+ sun.position.set(-25,40,18);
+ sun.castShadow=true;
+ sun.shadow.mapSize.set(1024,1024);
+ scene.add(sun);
+
+ const ground=box(WORLD,.5,WORLD,mat(0x45563d),0,-.3,0);
+ ground.receiveShadow=true;
+ box(13,.06,WORLD,mat(0x343a35),-8,-.01,0);
+
+ for(let i=0;i<12;i++){
+  let x=(i%4)*18-30,z=Math.floor(i/4)*23-24;
+  if(Math.abs(x+8)<10)x+=19;
+  const w=7+Math.random()*5,h=3+Math.random()*5,d=6+Math.random()*5;
+  const b=box(w,h,d,mat([0x5b6258,0x68665b,0x454d48][i%3]),x,h/2,z);
+  b.rotation.y=(Math.random()-.5)*.15;
+  for(let j=0;j<Math.min(4,Math.floor(w/2));j++){
+   box(.8,1,.12,mat(0x202c2a),x-w/2+1+j*1.7,1.8,z+d/2+.07);
+  }
+ }
+
+ for(let i=0;i<100;i++){
+  const x=(Math.random()-.5)*WORLD,z=(Math.random()-.5)*WORLD;
+  if(Math.abs(x+8)<9)continue;
+  box(.45,2.5,.45,mat(0x4c3828),x,1.1,z);
+  const crown=new THREE.Mesh(new THREE.ConeGeometry(1.5,4,7),mat(0x263d2b));
+  crown.position.set(x,3.8,z);
+  scene.add(crown);
+ }
+
+ for(let i=0;i<5;i++){
+  const x=-4+(Math.random()-.5)*7,z=-25+i*12;
+  const car=box(2,1,4,mat(0x3b4642),x,.6,z);
+  car.rotation.y=(Math.random()-.5)*.4;
+  box(1.8,.6,1.7,mat(0x1d2928),x,1.25,z);
+ }
+
+ player=new THREE.Group();
+
+ const body=new THREE.Mesh(new THREE.CapsuleGeometry(.42,.8,4,8),mat(0x344d3b));
+ body.position.y=.85;
+ body.castShadow=true;
+ player.add(body);
+
+ const head=new THREE.Mesh(new THREE.SphereGeometry(.27,12,10),mat(0xb58c70));
+ head.position.y=1.55;
+ player.add(head);
+
+ const pack=new THREE.Mesh(new THREE.BoxGeometry(.45,.6,.25),mat(0x4a3828));
+ pack.position.set(0,1,-.35);
+ player.add(pack);
+ player.position.set(0,0,8);
+ scene.add(player);
+
+ for(let i=0;i<13;i++)spawnZombie();
+ for(let i=0;i<16;i++)spawnLoot();
+
+ clock=new THREE.Clock();
+ window.addEventListener('resize',resize);
+ initialised=true;
+ animate();
+}
+
+function resize(){
+ if(!camera||!renderer)return;
+ camera.aspect=innerWidth/innerHeight;
+ camera.updateProjectionMatrix();
+ renderer.setSize(innerWidth,innerHeight);
+}
+
+function spawnZombie(){
+ const a=Math.random()*Math.PI*2,r=12+Math.random()*31;
+ const x=player.position.x+Math.cos(a)*r;
+ const z=player.position.z+Math.sin(a)*r;
+ const g=new THREE.Group();
+ const skin=mat(0x65705b),shirt=mat(0x55433d);
+
+ const torso=new THREE.Mesh(new THREE.CapsuleGeometry(.4,.75,4,7),shirt);
+ torso.position.y=.8;
+ g.add(torso);
+
+ const head=new THREE.Mesh(new THREE.SphereGeometry(.26,10,8),skin);
+ head.position.y=1.45;
+ g.add(head);
+
+ const arm1=new THREE.Mesh(new THREE.CapsuleGeometry(.12,.55,3,6),skin);
+ arm1.position.set(-.45,.85,0);
+ arm1.rotation.z=-.5;
+ g.add(arm1);
+
+ const arm2=arm1.clone();
+ arm2.position.x=.45;
+ arm2.rotation.z=.5;
+ g.add(arm2);
+
+ g.position.set(x,0,z);
+ scene.add(g);
+ zombies.push({g,hp:2,speed:1.1+Math.random()*.6,hit:0});
+}
+
+function spawnLoot(){
+ const a=Math.random()*Math.PI*2,r=5+Math.random()*36;
+ const x=Math.cos(a)*r,z=Math.sin(a)*r;
+ const type=['scrap','food','water'][Math.floor(Math.random()*3)];
+ const color=type==='scrap'?0xa7aaa1:type==='food'?0xb8a45a:0x6aadd0;
+ const mesh=new THREE.Mesh(new THREE.BoxGeometry(.65,.65,.65),mat(color));
+ mesh.position.set(x,.45,z);
+ scene.add(mesh);
+ loot.push({mesh,type,x,z});
+}
+
 function attack(){
  if(!started||paused)return;
- let now=performance.now();
+ const now=performance.now();
  if(now-lastAttack<550)return;
  lastAttack=now;
-
  let target=null,best=2.8;
  zombies.forEach(z=>{
-  let d=z.g.position.distanceTo(player.position);
+  const d=z.g.position.distanceTo(player.position);
   if(d<best){best=d;target=z}
  });
-
  if(target){
   target.hp--;
-  target.g.rotation.x=.18;
   if(target.hp<=0){
    scene.remove(target.g);
    zombies=zombies.filter(z=>z!==target);
-   kills++;
-   scrap+=1;
+   kills++;scrap++;
    toast('INFECTED ELIMINATED +1 SCRAP');
    if(zombies.length<13)spawnZombie();
   }else toast('HIT! KEEP PRESSURE');
  }else toast('NO TARGET IN RANGE');
+ updateHud();
 }
 
 function collect(){
  if(!started||paused)return;
  let idx=-1,best=3.2;
-
  loot.forEach((l,i)=>{
-  let d=Math.hypot(l.x-player.position.x,l.z-player.position.z);
+  const d=Math.hypot(l.x-player.position.x,l.z-player.position.z);
   if(d<best){best=d;idx=i}
  });
-
  if(idx<0){toast('NO SUPPLIES NEARBY');return}
-
- let l=loot[idx];
+ const l=loot[idx];
  if(l.type==='scrap')scrap+=2;
  if(l.type==='food')food++;
  if(l.type==='water')water++;
-
  scene.remove(l.mesh);
  loot.splice(idx,1);
  spawnLoot();
@@ -313,15 +311,22 @@ function collect(){
 
 function useSupply(type){
  if(type==='food'&&food>0){
-  food--;
-  hunger=Math.min(100,hunger+35);
-  toast('FOOD CONSUMED');
+  food--;hunger=Math.min(100,hunger+35);toast('FOOD CONSUMED');
  }else if(type==='water'&&water>0){
-  water--;
-  thirst=Math.min(100,thirst+40);
-  toast('WATER CONSUMED');
+  water--;thirst=Math.min(100,thirst+40);toast('WATER CONSUMED');
  }else toast(type==='food'?'NO FOOD IN BACKPACK':'NO WATER IN BACKPACK');
  updateHud();
+}
+
+function endGame(){
+ if(gameOver)return;
+ gameOver=true;
+ health=0;
+ paused=true;
+ $('menu').style.display='flex';
+ $('menu').querySelector('.logo').innerHTML='YOU <span>DIED</span>';
+ $('description').textContent='The deadzone claimed another survivor. Start a new run to try again.';
+ $('start').textContent='RESTART RUN';
 }
 
 function tick(dt){
@@ -329,14 +334,13 @@ function tick(dt){
 
  hunger=Math.max(0,hunger-dt*.22);
  thirst=Math.max(0,thirst-dt*.34);
-
  if(hunger<=0||thirst<=0)health-=dt*.9;
 
  let dx=move.x,dz=move.y;
- let len=Math.hypot(dx,dz);
+ const len=Math.hypot(dx,dz);
  if(len>1){dx/=len;dz/=len}
 
- let speed=5.2;
+ const speed=5.2;
  player.position.x+=dx*speed*dt;
  player.position.z+=dz*speed*dt;
  player.position.x=Math.max(-43,Math.min(43,player.position.x));
@@ -345,9 +349,9 @@ function tick(dt){
  if(len>.08)player.rotation.y=Math.atan2(dx,dz);
 
  zombies.forEach(z=>{
-  let d=z.g.position.distanceTo(player.position);
+  const d=z.g.position.distanceTo(player.position);
   if(d<22){
-   let v=player.position.clone().sub(z.g.position).normalize();
+   const v=player.position.clone().sub(z.g.position).normalize();
    z.g.position.addScaledVector(v,z.speed*dt);
    z.g.lookAt(player.position.x,0,player.position.z);
   }
@@ -358,15 +362,7 @@ function tick(dt){
   }
  });
 
- if(health<=0){
-  health=0;
-  paused=true;
-  toast('YOU DIED — RESTART TO TRY AGAIN');
-  $('menu').style.display='flex';
-  $('menu').querySelector('.logo').innerHTML='YOU <span>DIED</span>';
-  $('menu').querySelector('.desc').textContent='The deadzone claimed another survivor. Your next run starts with a clean slate.';
-  $('start').textContent='RESTART RUN';
- }
+ if(health<=0){endGame();return}
  if(performance.now()-lastTick>1000){
   lastTick=performance.now();
   updateHud();
@@ -374,12 +370,12 @@ function tick(dt){
 }
 
 function animate(){
- requestAnimationFrame(animate);
- let dt=Math.min(clock?clock.getDelta():.016,.05);
+ animationFrame=requestAnimationFrame(animate);
+ if(!renderer||!scene||!camera)return;
+ const dt=Math.min(clock.getDelta(),.05);
  tick(dt);
-
- if(player&&camera){
-  let desired=new THREE.Vector3(player.position.x,12,player.position.z+15);
+ if(player){
+  const desired=new THREE.Vector3(player.position.x,12,player.position.z+15);
   camera.position.lerp(desired,.08);
   camera.lookAt(player.position.x,0,player.position.z);
  }
@@ -387,23 +383,45 @@ function animate(){
 }
 
 function begin(){
- if(!scene)init();
- health=100;hunger=100;thirst=100;
- scrap=0;food=0;water=0;kills=0;day=1;
- paused=false;started=true;
- $('menu').style.display='none';
- player.position.set(0,0,8);
- updateHud();
- toast('OBJECTIVE: SCAVENGE THE OUTPOST');
+ $('loading').style.display='flex';
+ $('loadingText').textContent='Preparing the world...';
+ $('start').disabled=true;
+
+ try{
+  if(!initialised)init();
+
+  health=100;hunger=100;thirst=100;
+  scrap=0;food=0;water=0;kills=0;day=1;
+  paused=false;gameOver=false;started=true;
+  player.position.set(0,0,8);
+
+  $('menu').style.display='none';
+  $('loading').style.display='none';
+  $('start').disabled=false;
+  $('menu').querySelector('.logo').innerHTML='DEAD<span>ZONE</span><br>SURVIVAL';
+  $('description').textContent="Day 01. The evacuation failed. The infected roam the streets and supplies are running out. Search the abandoned outpost, collect resources and survive the night.";
+  $('start').textContent='ENTER THE DEADZONE';
+  updateHud();
+  toast('OBJECTIVE: SCAVENGE THE OUTPOST');
+ }catch(error){
+  console.error('DEADZONE START ERROR:',error);
+  $('loading').style.display='none';
+  $('start').disabled=false;
+  $('menu').style.display='flex';
+  $('description').textContent='GAME ERROR: '+error.message;
+  toast('GAME FAILED TO START');
+ }
 }
 
-$('start').onclick=()=>{
- if(!scene)begin();
- else if(health<=0)location.reload();
- else begin();
-};
+$('start').addEventListener('click',()=>{
+ if(gameOver){
+  location.reload();
+  return;
+ }
+ begin();
+});
 
-$('multi').onclick=()=>toast('ONLINE CO-OP IS PLANNED FOR A FUTURE SERVER BUILD');
+$('multi').addEventListener('click',()=>toast('ONLINE CO-OP IS PLANNED'));
 
 $('attack').addEventListener('pointerdown',e=>{
  e.preventDefault();
@@ -417,31 +435,35 @@ $('loot').addEventListener('pointerdown',e=>{
 
 $('stick').addEventListener('pointerdown',e=>{
  e.preventDefault();
+ joystickPointer=e.pointerId;
  $('stick').setPointerCapture(e.pointerId);
  joy(e);
 });
 
 $('stick').addEventListener('pointermove',e=>{
- if(e.buttons)joy(e);
+ if(e.pointerId===joystickPointer)joy(e);
 });
 
-$('stick').addEventListener('pointerup',resetJoy);
-$('stick').addEventListener('pointercancel',resetJoy);
-
 function joy(e){
- let r=$('stick').getBoundingClientRect();
- let cx=r.left+r.width/2,cy=r.top+r.height/2;
- let dx=e.clientX-cx,dy=e.clientY-cy;
- let l=Math.hypot(dx,dy),m=38;
+ const r=$('stick').getBoundingClientRect();
+ let dx=e.clientX-(r.left+r.width/2);
+ let dy=e.clientY-(r.top+r.height/2);
+ const l=Math.hypot(dx,dy),m=38;
  if(l>m){dx=dx/l*m;dy=dy/l*m}
  move={x:dx/m,y:dy/m};
  $('nub').style.transform=`translate(${dx}px,${dy}px)`;
 }
 
-function resetJoy(){
+function resetJoy(e){
+ if(e&&e.pointerId!==joystickPointer)return;
+ joystickPointer=null;
  move={x:0,y:0};
  $('nub').style.transform='translate(0,0)';
 }
+
+$('stick').addEventListener('pointerup',resetJoy);
+$('stick').addEventListener('pointercancel',resetJoy);
+$('stick').addEventListener('lostpointercapture',resetJoy);
 
 window.addEventListener('keydown',e=>{
  keys[e.key.toLowerCase()]=true;
@@ -454,24 +476,30 @@ window.addEventListener('keydown',e=>{
 window.addEventListener('keyup',e=>keys[e.key.toLowerCase()]=false);
 
 setInterval(()=>{
- if(keys.w||keys.arrowup)move.y=-1;
- else if(keys.s||keys.arrowdown)move.y=1;
- else if(!document.querySelector(':active')||!$('stick').matches(':active'))move.y=0;
-
- if(keys.a||keys.arrowleft)move.x=-1;
- else if(keys.d||keys.arrowright)move.x=1;
- else if(!document.querySelector(':active')||!$('stick').matches(':active'))move.x=0;
+ if(joystickPointer!==null)return;
+ move.x=(keys.a||keys.arrowleft?-1:0)+(keys.d||keys.arrowright?1:0);
+ move.y=(keys.w||keys.arrowup?-1:0)+(keys.s||keys.arrowdown?1:0);
 },30);
 
-$('inventory').addEventListener('click',e=>{});
-$('items').addEventListener('click',()=>{});
 $('inventory').addEventListener('dblclick',()=>useSupply('food'));
 $('inventory').addEventListener('contextmenu',e=>{
  e.preventDefault();
  useSupply('water');
 });
 
-window.pauseGame=()=>{paused=true;toast('GAME PAUSED')};
+window.addEventListener('error',e=>{
+ console.error('DEADZONE ERROR:',e.message);
+});
+
+window.addEventListener('unhandledrejection',e=>{
+ console.error('DEADZONE PROMISE ERROR:',e.reason);
+});
+
+window.pauseGame=()=>{
+ paused=true;
+ toast('GAME PAUSED');
+};
+
 })();
 </script>
 </body>
