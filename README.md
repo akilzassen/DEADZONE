@@ -26,3 +26,7 @@ A first playable Android wrapper for a 3D zombie-survival prototype.
 
 ## Local build
 Open this folder in Android Studio and build the `app` debug variant.
+
+
+## WebView loading fix
+The Android app loads the tested game page from the repository's raw GitHub URL. Internet access is required. The app displays a retry message if the game page cannot be loaded.
