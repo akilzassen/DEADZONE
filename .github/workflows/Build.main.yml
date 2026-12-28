@@ -27,12 +27,15 @@ jobs:
         with:
           gradle-version: '8.13'
 
-      - name: Diagnose Android Manifest
+      - name: Restore Original Game
         run: |
-          echo "CHECKING MANIFEST CONTENTS"
-          cat -n app/src/main/AndroidManifest.xml
-          echo "CHECKING XML VALIDITY"
-          python3 -c "import xml.etree.ElementTree as ET; ET.parse('app/src/main/AndroidManifest.xml'); print('MANIFEST XML IS VALID')"
+          cp index.html app/src/main/assets/index.html
+          echo "Game file copied successfully"
+          wc -c app/src/main/assets/index.html
+
+      - name: Validate Android Manifest
+        run: |
+          python3 -c "import xml.etree.ElementTree as ET; ET.parse('app/src/main/AndroidManifest.xml'); print('MANIFEST VALID')"
 
       - name: Build APK
         run: gradle assembleDebug
