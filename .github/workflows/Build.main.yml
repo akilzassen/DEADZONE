@@ -23,7 +23,7 @@ jobs:
           java-version: '17'
 
       - name: Extract Android project
-        run: unzip -o DEADZONE-SURVIVAL-Android-Project.zip
+        run: unzip -o DEADZONE-SURVIVAL-Android-Project-FIXED.zip
 
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
